@@ -3745,6 +3745,8 @@ Sys getattrlist_path(const char* guest_path, uint64_t alist, uint64_t buf, size_
   const bool follow = dir_only || !(options & (kFsoptNoFollow | kFsoptNoFollowAny));
   if (int e = path::resolve(guest_path, follow, hp, gpath, nullptr, no_links)) return Sys::fail(e);
   return do_getattrlist(hp, gpath, alist, buf, size, options, -1, dir_only);
+}
+
 Sys fsctl_call(int n, const uint64_t* a) {
   uint32_t req = static_cast<uint32_t>(a[1]);
   uint32_t len = (req >> 16) & 0x1FFF;
